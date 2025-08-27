@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sara Graphics </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a00e0;
+            --secondary-color: #8e2de2;
+            --accent-color: #ff3c78;
+            --gold-color: #ffd700;
+            --light-color: #f8f9fa;
+            --dark-color: #121212;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الترويسة الفاخرة */
+        header {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        header.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(18, 18, 18, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+        
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            color: var(--gold-color);
+            font-size: 2.2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 12px;
+        }
+        
+        .nav-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold-color);
+        }
+        
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        /* قسم الهيرو الفاخر */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23121212"/><path d="M0 0L100 100" stroke="%234a00e0" stroke-width="0.5" opacity="0.2"/><path d="M100 0L0 100" stroke="%234a00e0" stroke-width="0.5" opacity="0.2"/></svg>');
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(74, 0, 224, 0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(10%, 10%) scale(1.2);
+            }
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 30%, var(--gold-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin: 0 auto 3rem;
+            color: #ddd;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(74, 0, 224, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+            z-index: -1;
+            transition: opacity 0.4s ease;
+            opacity: 0;
+            border-radius: 50px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(74, 0, 224, 0.4);
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        /* قسم الخدمات الفاخر */
+        .services {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, var(--dark-color), #1a1a1a);
+            position: relative;
+        }
+        
+        .services::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 3px;
+        }
+        
+        .section-title p {
+            color: #bbb;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, #1a1a1a, #222);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(74, 0, 224, 0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(74, 0, 224, 0.3);
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-icon::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .service-card:hover .service-icon::before {
+            transform: rotate(45deg) translate(20px, 20px);
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-content h3 {
+            margin-bottom: 20px;
+            color: var(--gold-color);
+            font-size: 1.6rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .service-content h3::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.4s ease;
+        }
+        
+        .service-card:hover .service-content h3::after {
+            width: 100%;
+        }
+        
+        .service-content p {
+            color: #ccc;
+            line-height: 1.8;
+        }
+        
+        /* قسم التواصل الفاخر */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, #1a1a1a, var(--dark-color));
+            position: relative;
+        }
+        
+        .contact::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+        
+        .contact .section-title h2 {
+            color: var(--light-color);
+        }
+        
+        .contact-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contact-info {
+            background: linear-gradient(145deg, #1a1a1a, #222);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(74, 0, 224, 0.1);
+            margin-top: 40px;
+        }
+        
+        .contact-info p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        .contact-info .highlight {
+            color: var(--gold-color);
+            font-weight: 700;
+        }
+        
+        /* وسائل التواصل الاجتماعي */
+        .social-media {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, var(--dark-color), #1a1a1a);
+            position: relative;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #1a1a1a, #222);
+            color: var(--light-color);
+            border-radius: 50%;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(74, 0, 224, 0.1);
+        }
+        
+        .social-icons a::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 50%;
+        }
+        
+        .social-icons a i {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 25px rgba(74, 0, 224, 0.3);
+        }
+        
+        .social-icons a:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icons a.instagram:hover {
+            color: #e1306c;
+        }
+        
+        .social-icons a.twitter:hover {
+            color: #1da1f2;
+        }
+        
+        .social-icons a.behance:hover {
+            color: #1769ff;
+        }
+        
+        /* الفوتر الفاخر */
+        footer {
+            background: linear-gradient(to right, #0a0a0a, #1a1a1a);
+            color: #999;
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(74, 0, 224, 0.2);
+            position: relative;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+        
+        footer p {
+            font-size: 1.1rem;
+        }
+        
+        /* تأثيرات التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* responsiveness */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid {
+                gap: 30px;
+            }
+            
+            .social-icons a {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+            }
+            
+            .service-icon {
+                height: 120px;
+                font-size: 2.8rem;
+            }
+            
+            .service-content {
+                padding: 20px;
+            }
+            
+            .contact-info {
+                padding: 25px;
+            }
+            
+            .contact-info p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الترويسة الفاخرة -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    Sara Graphics
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#portfolio">الأعمال</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو الفاخر -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>الإبداع يتجلى في كل تصميم</h1>
+                <p>صفحة تصميم جرافيكية تبتكر تصاميم تجمع بين الجمال والفعالية. نحن متخصصون في تصميم الشعارات والهويات البصرية والإعلانات والتغليفات بأعلى معايير الجودة.</p>
+                <a href="#contact" class="btn">اطلب تصميمك الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات الفاخر -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>خدماتنا المميزة</h2>
+                <p>نقدم مجموعة متكاملة من خدمات التصميم الجرافيكي المحترفة التي تلبي أعلى توقعاتك</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>تصميم الشعارات</h3>
+                        <p>نصمم شعارات فريدة تعبر عن هوية علامتك التجارية وتجذب انتباه عملائك، مع ضمان الجودة العالية والتميز البصري.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>الهوية البصرية</h3>
+                        <p>نطور هوية بصرية متكاملة لعلامتك التجارية لتميزك عن المنافسين، من الألوان والخطوط إلى تطبيقات الهوية.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-ad"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>تصميم الإعلانات</h3>
+                        <p>نبتكر تصاميم إعلانية جذابة وفعالة تزيد من مبيعاتك ووصولك للعملاء، مع التركيز على الرسالة التسويقية.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>تصميم التغليفات</h3>
+                        <p>نصمم تغليفات منتجات جذابة تجعل منتجك الأكثر تميزاً على الأرفف، مع مراعاة العوامل التسويقية والجمالية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>لطلباتكم تواصلوا معنا</h2>
+                <p>نحن هنا لتحويل أفكارك إلى تصاميم إبداعية مذهلة تتجاوز توقعاتك</p>
+            </div>
+            
+            <div class="contact-content fade-in">
+                <div class="contact-info">
+                    <p>راسلنا على الخاص عبر وسائل التواصل الاجتماعي</p>
+                    <p>أو أرسل طلبك إلى: <span class="highlight">sara.graphics@example.com</span></p>
+                    <p>وسنرد عليكم في أقرب وقت ممكن</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- وسائل التواصل الاجتماعي -->
+    <section class="social-media">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>تابعنا على منصات التواصل</h2>
+                <p>تصفح أحدث أعمالنا وتصاميمنا على منصات التواصل الاجتماعي</p>
+            </div>
+            
+            <div class="social-icons">
+                <a href="https://www.instagram.com/sara_graphic_design1/" target="_blank" class="instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://x.com/sara_graphics1" target="_blank" class="twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.behance.net/sara_graphicdesign" target="_blank" class="behance">
+                    <i class="fab fa-behance"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر الفاخر -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Sara Graphics. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // تأثير التمرير للعناصر
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementBottom = element.getBoundingClientRect().bottom;
+                    const isVisible = (elementTop < window.innerHeight - 100) && (elementBottom > 0);
+                    
+                    if (isVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            // التحقق عند التحميل وعند التمرير
+            checkFade();
+            window.addEventListener('scroll', checkFade);
+            
+            // تأثير التمرير للهيدر
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
